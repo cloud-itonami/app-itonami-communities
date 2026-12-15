@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-communities-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCommunities",
+  "ontologySha256": "a82435711ad63067ff2fb9452a02a6cf11ac096729962a515b99b6228c374894",
+  "ontologyMetadataSha256": "638e8bc176afa45e9d8d633444e3c509298a2525e8b7b9fea1f3489ad368be90",
+  "sdkTreeSha256": "9ceb55a6fdacdff2e56b9623e1da1d4eb920c9be83144a860ece90b3dd37ec5a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "555a4f1dc16cbf6116cfdc3ac413f5cf5122e5555236721a8493fe164d215188"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "21bd1495e61f434c7fb17231015f730437dbb60dc1f6d69092de1066cca23524"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6f22c09e87992270617da2bbd4caabc01e5de3f0be865d2c0a9b411aecf804b5"
+    },
+    {
+      "path": "sdk/ontology/actions/deployPerformerSystem.ts",
+      "sha256": "a9c07cadb2aa828b604c8b50981d087c5b1f723b3d1ca2903443ae3818ef1c72"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionCommunityRegion.ts",
+      "sha256": "49fd3160ce5e9ba59de83feba0c3d232ce8bd65ca76d9dc5ec1b69ef864792eb"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCommunityEvent.ts",
+      "sha256": "b49eb43ab6874392b14e8a3924dc37f96091a6b347b0d671adeb6d2691fc7505"
+    },
+    {
+      "path": "sdk/ontology/actions/rollbackDeployState.ts",
+      "sha256": "b52c68b81a1780f9fe5dd9482b9b28e9d7a8f3090521533582205002b7860195"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCommunityMember.ts",
+      "sha256": "2246b7647f33e51142ffd95ced20ad21e73102653918b572a0df25affb311911"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "eb76b57357378a3b058625a4e2edd293b32525a6268b5c0c3bbeb6063bb95417"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bdbdeb745c86546b7ed759ae7f890babae78fa1c7c296bb917bbae1235cb4db1"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunityEvent.ts",
+      "sha256": "9252d16d7a1ccddb2b7bc80afa93026789ef2e981f7d3452a4e97de9c7052135"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunityMember.ts",
+      "sha256": "3ffeda6b608c1a583fcb3f241c6d11f205412d4908787be2f724c41f99ceb7d7"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunityRegion.ts",
+      "sha256": "566662d87335120a2eebd5c539863d3711c7c506d326506500c04eedb406f23e"
+    },
+    {
+      "path": "sdk/ontology/objects/DeployState.ts",
+      "sha256": "4010d0000ab629f53483dc9408654060080a7cbeeeba874bcc03c5a3e7d76807"
+    },
+    {
+      "path": "sdk/ontology/objects/PerformerSystem.ts",
+      "sha256": "a0f03a4c4d2ab6a0d30d6adcf45eab0adda45f42dc16d22fc5e03635ba2028c5"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmArtifact.ts",
+      "sha256": "471b3b528c84439662beb81e185f3adff622f870b038a98a9bfe4de9f86d1662"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
