@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyCommunityMember {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace verifyCommunityMember {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    engagementScore: {
-      displayName: 'EngagementScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -50,19 +50,31 @@ export namespace verifyCommunityMember {
     isVerified: {
       displayName: 'IsVerified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    joinDate: {
-      displayName: 'JoinDate';
+    joinedAt: {
+      displayName: 'JoinedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     memberHandle: {
       displayName: 'MemberHandle';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,17 +89,23 @@ export namespace verifyCommunityMember {
       nullable: false;
       type: 'string';
     };
+    verifiedAt: {
+      displayName: 'VerifiedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
   };
 
   /**
-   * Marks a community member as verified after identity confirmation.
+   * Marks a community member as identity-verified and records the verification timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly engagementScore: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,21 +113,27 @@ export namespace verifyCommunityMember {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly joinDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly joinedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly memberHandle: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a community member as verified after identity confirmation.
+     * Marks a community member as identity-verified and records the verification timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyCommunityMember.Params,
@@ -124,28 +148,31 @@ export namespace verifyCommunityMember {
 }
 
 /**
- * Marks a community member as verified after identity confirmation.
+ * Marks a community member as identity-verified and records the verification timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} engagementScore
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"timestamp">} joinDate
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"timestamp">} [joinedAt]
  * @param {ActionParam.PrimitiveType<"string">} memberHandle
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface verifyCommunityMember extends ActionDefinition<verifyCommunityMember.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyCommunityMember';
-    description: 'Marks a community member as verified after identity confirmation.';
+    description: 'Marks a community member as identity-verified and records the verification timestamp.';
     displayName: 'Verify Community Member';
     modifiedEntities: {
       CommunityMember: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-communities under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,111 +128,23 @@ export const objCommunityRegion = defineObject({
   apiName: "CommunityRegion",
   displayName: "Community Region",
   pluralDisplayName: "Community Regions",
-  description: "A geographic or thematic region hosting one or more community deployments.",
+  description: "A geographic or logical region hosting one or more Itonami communities.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     regionCode: str(),
-    regionName: str(),
+    displayName: str(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPerformerSystem = defineObject({
-  apiName: "PerformerSystem",
-  displayName: "Performer System",
-  pluralDisplayName: "Performer Systems",
-  description: "A deployed performer system instance associated with a community region.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    systemSlug: str(),
-    deploymentHash: str(),
-    isDeployed: bool(),
-    lastDeployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCommunityEvent = defineObject({
-  apiName: "CommunityEvent",
-  displayName: "Community Event",
-  pluralDisplayName: "Community Events",
-  description: "A scheduled or recorded community event tied to a performer system.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    eventName: str(),
-    eventDate: ts(),
-    attendanceCount: int(),
-    isCancelled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWasmArtifact = defineObject({
-  apiName: "WasmArtifact",
-  displayName: "WASM Artifact",
-  pluralDisplayName: "WASM Artifacts",
-  description: "A compiled WebAssembly artifact used in performer system deployments.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    artifactPath: str(),
-    buildVersion: str(),
-    sizeBytes: int(),
-    compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDeployState = defineObject({
-  apiName: "DeployState",
-  displayName: "Deploy State",
-  pluralDisplayName: "Deploy States",
-  description: "Tracks the current deployment state of a performer system within a region.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    stateCode: str(),
-    isRollbackEligible: bool(),
-    lastTransitionAt: ts(),
-    retryCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    provisionedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -198,52 +154,157 @@ export const objCommunityMember = defineObject({
   apiName: "CommunityMember",
   displayName: "Community Member",
   pluralDisplayName: "Community Members",
-  description: "An individual participant registered within a community region.",
+  description: "An individual participant registered within an Itonami community region.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     memberHandle: str(),
-    joinDate: ts(),
-    engagementScore: dbl(),
+    verifiedAt: ts(),
     isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    joinedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkRegionHostsPerformerSystem = defineLink({
-  apiName: "regionHostsPerformerSystem",
+export const objCommunityEvent = defineObject({
+  apiName: "CommunityEvent",
+  displayName: "Community Event",
+  pluralDisplayName: "Community Events",
+  description: "A scheduled or recorded event within an Itonami community.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    eventTitle: str(),
+    scheduledAt: ts(),
+    attendeeCount: int(),
+    isRecurring: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPerformerSystem = defineObject({
+  apiName: "PerformerSystem",
+  displayName: "Performer System",
+  pluralDisplayName: "Performer Systems",
+  description: "A WASM-based performer system deployed to serve a community region.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    systemSlug: str(),
+    deployedAt: ts(),
+    isHealthy: bool(),
+    version: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWasmArtifact = defineObject({
+  apiName: "WasmArtifact",
+  displayName: "WASM Artifact",
+  pluralDisplayName: "WASM Artifacts",
+  description: "A compiled WebAssembly artifact used by a PerformerSystem.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactDigest: str(),
+    buildTimestamp: ts(),
+    sizeBytes: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDeployState = defineObject({
+  apiName: "DeployState",
+  displayName: "Deploy State",
+  pluralDisplayName: "Deploy States",
+  description: "Tracks the current deployment state of a PerformerSystem within a region.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    state: str(),
+    lastTransitionAt: ts(),
+    rollbackEligible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkRegionHasMembers = defineLink({
+  apiName: "regionHasMembers",
   one: {
     object: objCommunityRegion,
     metadata: {
-      apiName: "performerSystems",
-      displayName: "performerSystems",
-      pluralDisplayName: "performerSystems",
+      apiName: "members",
+      displayName: "members",
+      pluralDisplayName: "members",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPerformerSystem,
+    object: objCommunityMember,
     metadata: {
-      apiName: "hostingRegion",
-      displayName: "hostingRegion",
-      pluralDisplayName: "hostingRegion",
+      apiName: "region",
+      displayName: "region",
+      pluralDisplayName: "region",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPerformerSystemHostsEvent = defineLink({
-  apiName: "performerSystemHostsEvent",
+export const linkRegionHostsEvents = defineLink({
+  apiName: "regionHostsEvents",
   one: {
-    object: objPerformerSystem,
+    object: objCommunityRegion,
     metadata: {
       apiName: "events",
       displayName: "events",
@@ -254,9 +315,32 @@ export const linkPerformerSystemHostsEvent = defineLink({
   toMany: {
     object: objCommunityEvent,
     metadata: {
-      apiName: "hostingSystem",
-      displayName: "hostingSystem",
-      pluralDisplayName: "hostingSystem",
+      apiName: "region",
+      displayName: "region",
+      pluralDisplayName: "region",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPerformerSystemDeployedToRegion = defineLink({
+  apiName: "performerSystemDeployedToRegion",
+  one: {
+    object: objPerformerSystem,
+    metadata: {
+      apiName: "regions",
+      displayName: "regions",
+      pluralDisplayName: "regions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityRegion,
+    metadata: {
+      apiName: "performerSystem",
+      displayName: "performerSystem",
+      pluralDisplayName: "performerSystem",
       visibility: "NORMAL",
     },
   },
@@ -277,129 +361,95 @@ export const linkPerformerSystemUsesArtifact = defineLink({
   toMany: {
     object: objWasmArtifact,
     metadata: {
-      apiName: "usedBySystem",
-      displayName: "usedBySystem",
-      pluralDisplayName: "usedBySystem",
+      apiName: "performerSystem",
+      displayName: "performerSystem",
+      pluralDisplayName: "performerSystem",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPerformerSystemHasDeployState = defineLink({
-  apiName: "performerSystemHasDeployState",
+export const linkDeployStateTracksSystem = defineLink({
+  apiName: "deployStateTracksSystem",
   one: {
-    object: objPerformerSystem,
-    metadata: {
-      apiName: "deployStates",
-      displayName: "deployStates",
-      pluralDisplayName: "deployStates",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objDeployState,
     metadata: {
-      apiName: "trackedSystem",
-      displayName: "trackedSystem",
-      pluralDisplayName: "trackedSystem",
+      apiName: "performerSystems",
+      displayName: "performerSystems",
+      pluralDisplayName: "performerSystems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPerformerSystem,
+    metadata: {
+      apiName: "deployState",
+      displayName: "deployState",
+      pluralDisplayName: "deployState",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegionContainsMember = defineLink({
-  apiName: "regionContainsMember",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiCommunityOpsToRepositoryAnchor",
   one: {
-    object: objCommunityRegion,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "members",
-      displayName: "members",
-      pluralDisplayName: "members",
+      apiName: "itonamiCommunityOpsGovernedRecords",
+      displayName: "itonamiCommunityOpsGovernedRecords",
+      pluralDisplayName: "itonamiCommunityOpsGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCommunityMember,
+    object: objCommunityRegion,
     metadata: {
-      apiName: "memberRegion",
-      displayName: "memberRegion",
-      pluralDisplayName: "memberRegion",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiCommunityOpsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiCommunityOpsDomainItems",
+      displayName: "itonamiCommunityOpsDomainItems",
+      pluralDisplayName: "itonamiCommunityOpsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityRegion,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionProvisionCommunityRegion = defineCreateObjectAction({
   objectType: objCommunityRegion,
   apiName: "provision-community-region",
   displayName: "Provision Community Region",
-  description: "Creates a new community region record and initializes its configuration.",
+  description: "Creates and provisions a new community region with egress policy configuration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     regionCode: reqStr(),
-    regionName: reqStr(),
+    displayName: reqStr(),
     isActive: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDeployPerformerSystem = defineCreateObjectAction({
-  objectType: objPerformerSystem,
-  apiName: "deploy-performer-system",
-  displayName: "Deploy Performer System",
-  description: "Triggers a deployment of the performer system to the target region.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    systemSlug: reqStr(),
-    deploymentHash: reqStr(),
-    isDeployed: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRollbackDeployState = defineCreateObjectAction({
-  objectType: objDeployState,
-  apiName: "rollback-deploy-state",
-  displayName: "Rollback Deploy State",
-  description: "Initiates a rollback of the current deployment state to the previous version.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    stateCode: reqStr(),
-    isRollbackEligible: reqBool(),
-    lastTransitionAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterCommunityEvent = defineCreateObjectAction({
-  objectType: objCommunityEvent,
-  apiName: "register-community-event",
-  displayName: "Register Community Event",
-  description: "Registers a new community event and links it to the hosting performer system.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    eventName: reqStr(),
-    eventDate: reqTs(),
-    attendanceCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -412,13 +462,70 @@ export const actionVerifyCommunityMember = defineCreateObjectAction({
   objectType: objCommunityMember,
   apiName: "verify-community-member",
   displayName: "Verify Community Member",
-  description: "Marks a community member as verified after identity confirmation.",
+  description: "Marks a community member as identity-verified and records the verification timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     memberHandle: reqStr(),
-    joinDate: reqTs(),
-    engagementScore: reqDbl(),
+    verifiedAt: reqTs(),
+    isVerified: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterCommunityEvent = defineCreateObjectAction({
+  objectType: objCommunityEvent,
+  apiName: "register-community-event",
+  displayName: "Register Community Event",
+  description: "Registers a new community event with scheduling and attendee tracking.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    eventTitle: reqStr(),
+    scheduledAt: reqTs(),
+    attendeeCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeployPerformerSystem = defineCreateObjectAction({
+  objectType: objPerformerSystem,
+  apiName: "deploy-performer-system",
+  displayName: "Deploy Performer System",
+  description: "Initiates deployment of a WASM performer system to a target community region.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    systemSlug: reqStr(),
+    deployedAt: reqTs(),
+    isHealthy: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRollbackDeployState = defineCreateObjectAction({
+  objectType: objDeployState,
+  apiName: "rollback-deploy-state",
+  displayName: "Rollback Deploy State",
+  description: "Reverts a deploy state to its previous version when rollback is eligible.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    state: reqStr(),
+    lastTransitionAt: reqTs(),
+    rollbackEligible: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PerformerSystem } from './PerformerSystem.js';
 import type { CommunityMember } from './CommunityMember.js';
+import type { CommunityEvent } from './CommunityEvent.js';
+import type { PerformerSystem } from './PerformerSystem.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +21,48 @@ import type {
 
 export namespace CommunityRegion {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
     | 'regionCode'
-    | 'regionName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly events: CommunityEvent.ObjectSet;
     readonly members: CommunityMember.ObjectSet;
-    readonly performerSystems: PerformerSystem.ObjectSet;
+    readonly performerSystem: $SingleLinkAccessor<PerformerSystem>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +96,27 @@ export namespace CommunityRegion {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvisionedAt'
+     */
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegionCode'
      */
     readonly regionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,7 +159,7 @@ export interface CommunityRegion extends $ObjectTypeDefinition {
     strictProps: CommunityRegion.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunityRegion';
-    description: 'A geographic or thematic region hosting one or more community deployments.';
+    description: 'A geographic or logical region hosting one or more Itonami communities.';
     displayName: 'Community Region';
     icon: {
       type: 'blueprint';
@@ -134,14 +168,17 @@ export interface CommunityRegion extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      events: $ObjectMetadata.Link<CommunityEvent, true>;
       members: $ObjectMetadata.Link<CommunityMember, true>;
-      performerSystems: $ObjectMetadata.Link<PerformerSystem, true>;
+      performerSystem: $ObjectMetadata.Link<PerformerSystem, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -150,9 +187,21 @@ export interface CommunityRegion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +235,27 @@ export interface CommunityRegion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvisionedAt'
+       */
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegionCode'
        */
       regionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionName'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

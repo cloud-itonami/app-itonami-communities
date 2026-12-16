@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployPerformerSystem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    deploymentHash: {
-      displayName: 'DeploymentHash';
+    deployedAt: {
+      displayName: 'DeployedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,17 +53,23 @@ export namespace deployPerformerSystem {
       nullable: false;
       type: 'string';
     };
-    isDeployed: {
-      displayName: 'IsDeployed';
+    isHealthy: {
+      displayName: 'IsHealthy';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    lastDeployedAt: {
-      displayName: 'LastDeployedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     systemSlug: {
       displayName: 'SystemSlug';
@@ -77,15 +89,23 @@ export namespace deployPerformerSystem {
       nullable: false;
       type: 'string';
     };
+    version: {
+      displayName: 'Version';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Triggers a deployment of the performer system to the target region.
+   * Initiates deployment of a WASM performer system to a target community region.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deploymentHash: ActionParam.PrimitiveType<'string'>;
+    readonly deployedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,21 +115,25 @@ export namespace deployPerformerSystem {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isHealthy: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly systemSlug: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly version?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a deployment of the performer system to the target region.
+     * Initiates deployment of a WASM performer system to a target community region.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployPerformerSystem.Params,
@@ -124,28 +148,31 @@ export namespace deployPerformerSystem {
 }
 
 /**
- * Triggers a deployment of the performer system to the target region.
+ * Initiates deployment of a WASM performer system to a target community region.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deploymentHash
+ * @param {ActionParam.PrimitiveType<"timestamp">} deployedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isHealthy
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} systemSlug
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [version]
  */
 export interface deployPerformerSystem extends ActionDefinition<deployPerformerSystem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployPerformerSystem';
-    description: 'Triggers a deployment of the performer system to the target region.';
+    description: 'Initiates deployment of a WASM performer system to a target community region.';
     displayName: 'Deploy Performer System';
     modifiedEntities: {
       PerformerSystem: {

@@ -15,6 +15,8 @@ export {
   CommunityMember,
   CommunityRegion,
   DeployState,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PerformerSystem,
   WasmArtifact,
 } from './ontology/objects.js';

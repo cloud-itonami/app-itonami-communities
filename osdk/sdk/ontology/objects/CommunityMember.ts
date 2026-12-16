@@ -17,23 +17,32 @@ import type {
 
 export namespace CommunityMember {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementScore'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'joinDate'
+    | 'joinedAt'
     | 'memberHandle'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly memberRegion: $SingleLinkAccessor<CommunityRegion>;
+    readonly region: $SingleLinkAccessor<CommunityRegion>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +55,6 @@ export namespace CommunityMember {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngagementScore'
-     */
-    readonly engagementScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,27 @@ export namespace CommunityMember {
     /**
      *   property status: active
      *
-     *   display name: 'JoinDate'
+     *   display name: 'JoinedAt'
      */
-    readonly joinDate: $PropType['timestamp'] | undefined;
+    readonly joinedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'MemberHandle'
      */
     readonly memberHandle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +115,12 @@ export namespace CommunityMember {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface CommunityMember extends $ObjectTypeDefinition {
     strictProps: CommunityMember.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunityMember';
-    description: 'An individual participant registered within a community region.';
+    description: 'An individual participant registered within an Itonami community region.';
     displayName: 'Community Member';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface CommunityMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      memberRegion: $ObjectMetadata.Link<CommunityRegion, false>;
+      region: $ObjectMetadata.Link<CommunityRegion, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +190,6 @@ export interface CommunityMember extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngagementScore'
-       */
-      engagementScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,27 @@ export interface CommunityMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JoinDate'
+       *   display name: 'JoinedAt'
        */
-      joinDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'MemberHandle'
        */
       memberHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +250,12 @@ export interface CommunityMember extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.CommunityMember';
     status: 'ACTIVE';

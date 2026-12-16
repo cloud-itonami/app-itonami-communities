@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PerformerSystem } from './PerformerSystem.js';
+import type { CommunityRegion } from './CommunityRegion.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,38 @@ import type {
 
 export namespace CommunityEvent {
   export type PropertyKeys =
-    | 'attendanceCount'
+    | 'attendeeCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventDate'
-    | 'eventName'
+    | 'eventTitle'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCancelled'
+    | 'isRecurring'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scheduledAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostingSystem: $SingleLinkAccessor<PerformerSystem>;
+    readonly region: $SingleLinkAccessor<CommunityRegion>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttendanceCount'
+     *   display name: 'AttendeeCount'
      */
-    readonly attendanceCount: $PropType['integer'] | undefined;
+    readonly attendeeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +70,9 @@ export namespace CommunityEvent {
     /**
      *   property status: active
      *
-     *   display name: 'EventDate'
+     *   display name: 'EventTitle'
      */
-    readonly eventDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventName'
-     */
-    readonly eventName: $PropType['string'] | undefined;
+    readonly eventTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +88,27 @@ export namespace CommunityEvent {
     /**
      *   property status: active
      *
-     *   display name: 'IsCancelled'
+     *   display name: 'IsRecurring'
      */
-    readonly isCancelled: $PropType['boolean'] | undefined;
+    readonly isRecurring: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledAt'
+     */
+    readonly scheduledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CommunityEvent extends $ObjectTypeDefinition {
     strictProps: CommunityEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunityEvent';
-    description: 'A scheduled or recorded community event tied to a performer system.';
+    description: 'A scheduled or recorded event within an Itonami community.';
     displayName: 'Community Event';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface CommunityEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingSystem: $ObjectMetadata.Link<PerformerSystem, false>;
+      region: $ObjectMetadata.Link<CommunityRegion, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface CommunityEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttendanceCount'
+       *   display name: 'AttendeeCount'
        */
-      attendanceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      attendeeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +205,9 @@ export interface CommunityEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventDate'
+       *   display name: 'EventTitle'
        */
-      eventDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventName'
-       */
-      eventName: $PropertyDef<'string', 'nullable', 'single'>;
+      eventTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +223,27 @@ export interface CommunityEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCancelled'
+       *   display name: 'IsRecurring'
        */
-      isCancelled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledAt'
+       */
+      scheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

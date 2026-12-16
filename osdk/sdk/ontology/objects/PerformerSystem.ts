@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CommunityRegion } from './CommunityRegion.js';
-import type { CommunityEvent } from './CommunityEvent.js';
 import type { WasmArtifact } from './WasmArtifact.js';
 import type { DeployState } from './DeployState.js';
 import type {
@@ -20,26 +19,34 @@ import type {
 
 export namespace PerformerSystem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deploymentHash'
+    | 'deployedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeployed'
-    | 'lastDeployedAt'
+    | 'isHealthy'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'systemSlug'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'version';
 
   export interface Links {
     readonly artifacts: WasmArtifact.ObjectSet;
-    readonly deployStates: DeployState.ObjectSet;
-    readonly events: CommunityEvent.ObjectSet;
-    readonly hostingRegion: $SingleLinkAccessor<CommunityRegion>;
+    readonly deployState: $SingleLinkAccessor<DeployState>;
+    readonly regions: CommunityRegion.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +56,9 @@ export namespace PerformerSystem {
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentHash'
+     *   display name: 'DeployedAt'
      */
-    readonly deploymentHash: $PropType['string'] | undefined;
+    readonly deployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +86,21 @@ export namespace PerformerSystem {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
+     *   display name: 'IsHealthy'
      */
-    readonly isDeployed: $PropType['boolean'] | undefined;
+    readonly isHealthy: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDeployedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,6 +119,12 @@ export namespace PerformerSystem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Version'
+     */
+    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -136,7 +155,7 @@ export interface PerformerSystem extends $ObjectTypeDefinition {
     strictProps: PerformerSystem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PerformerSystem';
-    description: 'A deployed performer system instance associated with a community region.';
+    description: 'A WASM-based performer system deployed to serve a community region.';
     displayName: 'Performer System';
     icon: {
       type: 'blueprint';
@@ -145,21 +164,26 @@ export interface PerformerSystem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       artifacts: $ObjectMetadata.Link<WasmArtifact, true>;
-      deployStates: $ObjectMetadata.Link<DeployState, true>;
-      events: $ObjectMetadata.Link<CommunityEvent, true>;
-      hostingRegion: $ObjectMetadata.Link<CommunityRegion, false>;
+      deployState: $ObjectMetadata.Link<DeployState, false>;
+      regions: $ObjectMetadata.Link<CommunityRegion, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,9 +193,9 @@ export interface PerformerSystem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentHash'
+       *   display name: 'DeployedAt'
        */
-      deploymentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +223,21 @@ export interface PerformerSystem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
+       *   display name: 'IsHealthy'
        */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDeployedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,6 +256,12 @@ export interface PerformerSystem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Version'
+       */
+      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PerformerSystem';
     status: 'ACTIVE';
