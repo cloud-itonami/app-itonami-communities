@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamicommunityoperations.ontology
+(ontology cloud.itonami.itonamicommunityops.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-communities")
-  (:iri-base "https://itonami.cloud/ns/itonami-community-operations#")
+  (:iri-base "https://itonami.cloud/ns/itonami-community-ops#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-community-operations/CommunityRegion
+  (class :itonami-community-ops/CommunityRegion
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-community-operations/DomainGovernedArtifact])
-    (:primary-key :itonami-community-operations/entityId)
-    (:required [:itonami-community-operations/entityId :itonami-community-operations/regionCode :itonami-community-operations/regionName :itonami-community-operations/isActive])
-    (:invariant "A CommunityRegion must have at least one active PerformerSystem before accepting new CommunityMember registrations.")
-    (:meaning "governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-community-ops/entityId)
+    (:required [:itonami-community-ops/entityId :itonami-community-ops/regionCode :itonami-community-ops/displayName :itonami-community-ops/isActive :itonami-community-ops/provisionedAt])
+    (:invariant "A region may only be provisioned when egressPermitted is explicitly set and the parent organization has an active governance token.")
+    (:meaning "Governs whether a new CommunityRegion can be provisioned and under which egress posture."))
 
-  (class :itonami-community-operations/PerformerSystem
+  (class :itonami-community-ops/CommunityMember
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-community-operations/DomainGovernedArtifact])
-    (:primary-key :itonami-community-operations/entityId)
-    (:required [:itonami-community-operations/entityId :itonami-community-operations/systemSlug :itonami-community-operations/deploymentHash :itonami-community-operations/isDeployed :itonami-community-operations/lastDeployedAt])
-    (:invariant "A WasmArtifact linked to a PerformerSystem must have a buildVersion matching the system's current deploymentHash.")
-    (:meaning "validation"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-community-ops/entityId)
+    (:required [:itonami-community-ops/entityId :itonami-community-ops/memberHandle :itonami-community-ops/verifiedAt :itonami-community-ops/isVerified :itonami-community-ops/joinedAt])
+    (:invariant "isVerified must be true before a member is linked to any event with accessLevel 'restricted'.")
+    (:meaning "Enforces that no CommunityMember can participate in restricted events before passing verification."))
 
-  (class :itonami-community-operations/CommunityEvent
+  (class :itonami-community-ops/CommunityEvent
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-community-operations/DomainGovernedArtifact])
-    (:primary-key :itonami-community-operations/entityId)
-    (:required [:itonami-community-operations/entityId :itonami-community-operations/eventName :itonami-community-operations/eventDate :itonami-community-operations/attendanceCount :itonami-community-operations/isCancelled])
-    (:invariant "A CommunityEvent cannot be cancelled if its attendanceCount exceeds the performer system's maximum capacity.")
-    (:meaning "lifecycle"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-community-ops/entityId)
+    (:required [:itonami-community-ops/entityId :itonami-community-ops/eventTitle :itonami-community-ops/scheduledAt :itonami-community-ops/attendeeCount :itonami-community-ops/isRecurring])
+    (:invariant "A PerformerSystem cannot transition to 'deploying' state unless its linked WasmArtifact has a matching validationDigest.")
+    (:meaning "Ensures that a WasmArtifact's validationDigest matches the expected digest before deployment admission."))
 
-  (class :itonami-community-operations/WasmArtifact
+  (class :itonami-community-ops/PerformerSystem
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-community-operations/DomainGovernedArtifact])
-    (:primary-key :itonami-community-operations/entityId)
-    (:required [:itonami-community-operations/entityId :itonami-community-operations/artifactPath :itonami-community-operations/buildVersion :itonami-community-operations/sizeBytes :itonami-community-operations/compiledAt])
-    (:invariant "A CommunityMember with engagementScore below 0.0 for 30 consecutive days is flagged for review.")
-    (:meaning "metric"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-community-ops/entityId)
+    (:required [:itonami-community-ops/entityId :itonami-community-ops/systemSlug :itonami-community-ops/deployedAt :itonami-community-ops/isHealthy :itonami-community-ops/version])
+    (:invariant "A DeployState may only transition from 'active' to 'rolled-back' when rollbackEligible is true and no dependent CommunityEvent is in 'live'")
+    (:meaning "Controls valid state transitions for DeployState records and enforces rollback eligibility."))
 
-  (class :itonami-community-operations/DeployState
+  (class :itonami-community-ops/WasmArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-community-operations/DomainGovernedArtifact])
-    (:primary-key :itonami-community-operations/entityId)
-    (:required [:itonami-community-operations/entityId :itonami-community-operations/stateCode :itonami-community-operations/isRollbackEligible :itonami-community-operations/lastTransitionAt :itonami-community-operations/retryCount])
-    (:invariant "A DeployState may only transition from 'pending' to 'active' when retryCount is below 3.")
-    (:meaning "state-machine"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-community-ops/entityId)
+    (:required [:itonami-community-ops/entityId :itonami-community-ops/artifactDigest :itonami-community-ops/buildTimestamp :itonami-community-ops/sizeBytes])
+    (:invariant "scheduledAt must be strictly after the timestamp at which the event is registered; past-dated events are rejected.")
+    (:meaning "Validates that CommunityEvent scheduledAt is in the future relative to registration time."))
 
-  (class :itonami-community-operations/CommunityMember
+  (class :itonami-community-ops/DeployState
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-community-operations/DomainGovernedArtifact])
-    (:primary-key :itonami-community-operations/entityId)
-    (:required [:itonami-community-operations/entityId :itonami-community-operations/memberHandle :itonami-community-operations/joinDate :itonami-community-operations/engagementScore :itonami-community-operations/isVerified])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-community-ops/entityId)
+    (:required [:itonami-community-ops/entityId :itonami-community-ops/state :itonami-community-ops/lastTransitionAt :itonami-community-ops/rollbackEligible])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An individual participant registered within a community region."))
+    (:meaning "Tracks the current deployment state of a PerformerSystem within a region."))
 
-  (relation :itonami-community-operations/regionHostsPerformerSystem
-    (:from :itonami-community-operations/CommunityRegion)
-    (:to :itonami-community-operations/PerformerSystem)
-    (:foreign-key :itonami-community-operations/entityId))
+  (relation :itonami-community-ops/regionHasMembers
+    (:from :itonami-community-ops/CommunityRegion)
+    (:to :itonami-community-ops/CommunityMember)
+    (:foreign-key :itonami-community-ops/entityId))
 
-  (relation :itonami-community-operations/performerSystemHostsEvent
-    (:from :itonami-community-operations/PerformerSystem)
-    (:to :itonami-community-operations/CommunityEvent)
-    (:foreign-key :itonami-community-operations/entityId))
+  (relation :itonami-community-ops/regionHostsEvents
+    (:from :itonami-community-ops/CommunityRegion)
+    (:to :itonami-community-ops/CommunityEvent)
+    (:foreign-key :itonami-community-ops/entityId))
 
-  (relation :itonami-community-operations/performerSystemUsesArtifact
-    (:from :itonami-community-operations/PerformerSystem)
-    (:to :itonami-community-operations/WasmArtifact)
-    (:foreign-key :itonami-community-operations/entityId))
+  (relation :itonami-community-ops/performerSystemDeployedToRegion
+    (:from :itonami-community-ops/PerformerSystem)
+    (:to :itonami-community-ops/CommunityRegion)
+    (:foreign-key :itonami-community-ops/entityId))
 
-  (relation :itonami-community-operations/performerSystemHasDeployState
-    (:from :itonami-community-operations/PerformerSystem)
-    (:to :itonami-community-operations/DeployState)
-    (:foreign-key :itonami-community-operations/entityId))
+  (relation :itonami-community-ops/performerSystemUsesArtifact
+    (:from :itonami-community-ops/PerformerSystem)
+    (:to :itonami-community-ops/WasmArtifact)
+    (:foreign-key :itonami-community-ops/entityId))
 
-  (relation :itonami-community-operations/regionContainsMember
-    (:from :itonami-community-operations/CommunityRegion)
-    (:to :itonami-community-operations/CommunityMember)
-    (:foreign-key :itonami-community-operations/entityId))
+  (relation :itonami-community-ops/deployStateTracksSystem
+    (:from :itonami-community-ops/DeployState)
+    (:to :itonami-community-ops/PerformerSystem)
+    (:foreign-key :itonami-community-ops/entityId))
 
-  (action :itonami-community-operations/provision-community-region
-    (:target :itonami-community-operations/CommunityRegion)
+  (cross-relation :itonami-community-ops/itonamiCommunityOpsToRepositoryAnchor
+    (:from :itonami-community-ops/CommunityRegion)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-community-ops/repositoryAnchorId))
+
+  (cross-relation :itonami-community-ops/itonamiCommunityOpsToCanonicalParent
+    (:from :itonami-community-ops/CommunityRegion)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-community-ops/canonicalTargetId))
+
+  (action :itonami-community-ops/provision-community-region
+    (:target :itonami-community-ops/CommunityRegion)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new community region record and initializes its configuration."))
+    (:meaning "Creates and provisions a new community region with egress policy configuration."))
 
-  (action :itonami-community-operations/deploy-performer-system
-    (:target :itonami-community-operations/PerformerSystem)
+  (action :itonami-community-ops/verify-community-member
+    (:target :itonami-community-ops/CommunityMember)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Triggers a deployment of the performer system to the target region."))
+    (:meaning "Marks a community member as identity-verified and records the verification timestamp."))
 
-  (action :itonami-community-operations/rollback-deploy-state
-    (:target :itonami-community-operations/DeployState)
+  (action :itonami-community-ops/register-community-event
+    (:target :itonami-community-ops/CommunityEvent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a rollback of the current deployment state to the previous version."))
+    (:meaning "Registers a new community event with scheduling and attendee tracking."))
 
-  (action :itonami-community-operations/register-community-event
-    (:target :itonami-community-operations/CommunityEvent)
+  (action :itonami-community-ops/deploy-performer-system
+    (:target :itonami-community-ops/PerformerSystem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new community event and links it to the hosting performer system."))
+    (:meaning "Initiates deployment of a WASM performer system to a target community region."))
 
-  (action :itonami-community-operations/verify-community-member
-    (:target :itonami-community-operations/CommunityMember)
+  (action :itonami-community-ops/rollback-deploy-state
+    (:target :itonami-community-ops/DeployState)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a community member as verified after identity confirmation."))
+    (:meaning "Reverts a deploy state to its previous version when rollback is eligible."))
 
 )

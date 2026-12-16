@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCommunityEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attendanceCount: {
-      displayName: 'AttendanceCount';
+    attendeeCount: {
+      displayName: 'AttendeeCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,14 +41,8 @@ export namespace registerCommunityEvent {
       nullable: false;
       type: 'string';
     };
-    eventDate: {
-      displayName: 'EventDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    eventName: {
-      displayName: 'EventName';
+    eventTitle: {
+      displayName: 'EventTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +59,29 @@ export namespace registerCommunityEvent {
       nullable: false;
       type: 'string';
     };
-    isCancelled: {
-      displayName: 'IsCancelled';
+    isRecurring: {
+      displayName: 'IsRecurring';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduledAt: {
+      displayName: 'ScheduledAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,12 @@ export namespace registerCommunityEvent {
   };
 
   /**
-   * Registers a new community event and links it to the hosting performer system.
+   * Registers a new community event with scheduling and attendee tracking.
    */
   export interface Params {
-    readonly attendanceCount: ActionParam.PrimitiveType<'integer'>;
+    readonly attendeeCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,15 +111,19 @@ export namespace registerCommunityEvent {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly eventDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly eventName: ActionParam.PrimitiveType<'string'>;
+    readonly eventTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCancelled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRecurring?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheduledAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerCommunityEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new community event and links it to the hosting performer system.
+     * Registers a new community event with scheduling and attendee tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCommunityEvent.Params,
@@ -124,28 +148,31 @@ export namespace registerCommunityEvent {
 }
 
 /**
- * Registers a new community event and links it to the hosting performer system.
+ * Registers a new community event with scheduling and attendee tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} attendanceCount
+ * @param {ActionParam.PrimitiveType<"integer">} attendeeCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} eventDate
- * @param {ActionParam.PrimitiveType<"string">} eventName
+ * @param {ActionParam.PrimitiveType<"string">} eventTitle
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCancelled]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRecurring]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} scheduledAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerCommunityEvent extends ActionDefinition<registerCommunityEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCommunityEvent';
-    description: 'Registers a new community event and links it to the hosting performer system.';
+    description: 'Registers a new community event with scheduling and attendee tracking.';
     displayName: 'Register Community Event';
     modifiedEntities: {
       CommunityEvent: {

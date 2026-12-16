@@ -17,23 +17,31 @@ import type {
 
 export namespace DeployState {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRollbackEligible'
     | 'lastTransitionAt'
-    | 'retryCount'
-    | 'stateCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'rollbackEligible'
+    | 'state'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedSystem: $SingleLinkAccessor<PerformerSystem>;
+    readonly performerSystems: PerformerSystem.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +75,33 @@ export namespace DeployState {
     /**
      *   property status: active
      *
-     *   display name: 'IsRollbackEligible'
-     */
-    readonly isRollbackEligible: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastTransitionAt'
      */
     readonly lastTransitionAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stateCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RollbackEligible'
+     */
+    readonly rollbackEligible: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'State'
+     */
+    readonly state: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface DeployState extends $ObjectTypeDefinition {
     strictProps: DeployState.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeployState';
-    description: 'Tracks the current deployment state of a performer system within a region.';
+    description: 'Tracks the current deployment state of a PerformerSystem within a region.';
     displayName: 'Deploy State';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface DeployState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedSystem: $ObjectMetadata.Link<PerformerSystem, false>;
+      performerSystems: $ObjectMetadata.Link<PerformerSystem, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +204,33 @@ export interface DeployState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRollbackEligible'
-       */
-      isRollbackEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastTransitionAt'
        */
       lastTransitionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'OntologyVerificationState'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      stateCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RollbackEligible'
+       */
+      rollbackEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'State'
+       */
+      state: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

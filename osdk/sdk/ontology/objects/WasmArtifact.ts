@@ -17,41 +17,43 @@ import type {
 
 export namespace WasmArtifact {
   export type PropertyKeys =
-    | 'artifactPath'
-    | 'buildVersion'
-    | 'compiledAt'
+    | 'artifactDigest'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sizeBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly usedBySystem: $SingleLinkAccessor<PerformerSystem>;
+    readonly performerSystem: $SingleLinkAccessor<PerformerSystem>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactPath'
+     *   display name: 'ArtifactDigest'
      */
-    readonly artifactPath: $PropType['string'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuildVersion'
+     *   display name: 'BuildTimestamp'
      */
-    readonly buildVersion: $PropType['string'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +84,18 @@ export namespace WasmArtifact {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     strictProps: WasmArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WasmArtifact';
-    description: 'A compiled WebAssembly artifact used in performer system deployments.';
+    description: 'A compiled WebAssembly artifact used by a PerformerSystem.';
     displayName: 'WASM Artifact';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedBySystem: $ObjectMetadata.Link<PerformerSystem, false>;
+      performerSystem: $ObjectMetadata.Link<PerformerSystem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,21 +168,21 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactPath'
+       *   display name: 'ArtifactDigest'
        */
-      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuildVersion'
+       *   display name: 'BuildTimestamp'
        */
-      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'CanonicalTargetId'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,6 +213,18 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "deploy-performer-system": {
       "apiName": "deploy-performer-system",
-      "description": "Triggers a deployment of the performer system to the target region.",
+      "description": "Initiates deployment of a WASM performer system to a target community region.",
       "displayName": "Deploy Performer System",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "deploymentHash": {
+        "deployedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "DeploymentHash",
+          "displayName": "DeployedAt",
           "required": true,
           "typeClasses": []
         },
@@ -109,21 +118,30 @@
             }
           }
         },
-        "isDeployed": {
+        "isHealthy": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDeployed",
+          "displayName": "IsHealthy",
           "required": true,
           "typeClasses": []
         },
-        "lastDeployedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastDeployedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -153,6 +171,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "version": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Version",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.deploy-performer-system",
@@ -160,7 +187,7 @@
     },
     "provision-community-region": {
       "apiName": "provision-community-region",
-      "description": "Creates a new community region record and initializes its configuration.",
+      "description": "Creates and provisions a new community region with egress policy configuration.",
       "displayName": "Provision Community Region",
       "operations": [
         {
@@ -169,12 +196,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -267,6 +312,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provisionedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProvisionedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "regionCode": {
           "dataType": {
             "type": "string"
@@ -276,13 +339,13 @@
           "required": true,
           "typeClasses": []
         },
-        "regionName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionName",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -309,7 +372,7 @@
     },
     "register-community-event": {
       "apiName": "register-community-event",
-      "description": "Registers a new community event and links it to the hosting performer system.",
+      "description": "Registers a new community event with scheduling and attendee tracking.",
       "displayName": "Register Community Event",
       "operations": [
         {
@@ -318,13 +381,22 @@
         }
       ],
       "parameters": {
-        "attendanceCount": {
+        "attendeeCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "AttendanceCount",
+          "displayName": "AttendeeCount",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -354,21 +426,12 @@
           "required": true,
           "typeClasses": []
         },
-        "eventDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EventDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventName": {
+        "eventTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EventName",
+          "displayName": "EventTitle",
           "required": true,
           "typeClasses": []
         },
@@ -434,13 +497,40 @@
             }
           }
         },
-        "isCancelled": {
+        "isRecurring": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCancelled",
+          "displayName": "IsRecurring",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -467,7 +557,7 @@
     },
     "rollback-deploy-state": {
       "apiName": "rollback-deploy-state",
-      "description": "Initiates a rollback of the current deployment state to the previous version.",
+      "description": "Reverts a deploy state to its previous version when rollback is eligible.",
       "displayName": "Rollback Deploy State",
       "operations": [
         {
@@ -476,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -565,15 +664,6 @@
             }
           }
         },
-        "isRollbackEligible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRollbackEligible",
-          "required": true,
-          "typeClasses": []
-        },
         "lastTransitionAt": {
           "dataType": {
             "type": "timestamp"
@@ -583,21 +673,39 @@
           "required": true,
           "typeClasses": []
         },
-        "retryCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RetryCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "stateCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StateCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rollbackEligible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RollbackEligible",
+          "required": true,
+          "typeClasses": []
+        },
+        "state": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "State",
           "required": true,
           "typeClasses": []
         },
@@ -625,7 +733,7 @@
     },
     "verify-community-member": {
       "apiName": "verify-community-member",
-      "description": "Marks a community member as verified after identity confirmation.",
+      "description": "Marks a community member as identity-verified and records the verification timestamp.",
       "displayName": "Verify Community Member",
       "operations": [
         {
@@ -634,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -649,15 +766,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "engagementScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EngagementScore",
           "required": true,
           "typeClasses": []
         },
@@ -738,16 +846,16 @@
           },
           "description": "",
           "displayName": "IsVerified",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "joinDate": {
+        "joinedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "JoinDate",
-          "required": true,
+          "displayName": "JoinedAt",
+          "required": false,
           "typeClasses": []
         },
         "memberHandle": {
@@ -757,6 +865,24 @@
           "description": "",
           "displayName": "MemberHandle",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -776,6 +902,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-community-member",
@@ -784,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-communities under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CommunityEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -903,12 +1030,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostingSystem",
+          "apiName": "region",
           "cardinality": "ONE",
-          "displayName": "hostingSystem",
+          "displayName": "region",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PerformerSystem.performer-system-hosts-event.CommunityEvent",
-          "objectTypeApiName": "PerformerSystem",
+          "linkTypeRid": "ri.CommunityRegion.region-hosts-events.CommunityEvent",
+          "objectTypeApiName": "CommunityRegion",
           "status": "ACTIVE"
         }
       ],
@@ -916,7 +1043,7 @@
         "aliases": [],
         "apiName": "CommunityEvent",
         "datasources": [],
-        "description": "A scheduled or recorded community event tied to a performer system.",
+        "description": "A scheduled or recorded event within an Itonami community.",
         "displayName": "Community Event",
         "icon": {
           "color": "#2D72D2",
@@ -926,12 +1053,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attendanceCount": {
+          "attendeeCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "AttendanceCount",
-            "rid": "ri.CommunityEvent.attendanceCount",
+            "displayName": "AttendeeCount",
+            "rid": "ri.CommunityEvent.attendeeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommunityEvent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -974,24 +1113,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EventDate",
-            "rid": "ri.CommunityEvent.eventDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventName": {
+          "eventTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventName",
-            "rid": "ri.CommunityEvent.eventName",
+            "displayName": "EventTitle",
+            "rid": "ri.CommunityEvent.eventTitle",
             "status": {
               "type": "active"
             },
@@ -1022,12 +1149,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCancelled": {
+          "isRecurring": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCancelled",
-            "rid": "ri.CommunityEvent.isCancelled",
+            "displayName": "IsRecurring",
+            "rid": "ri.CommunityEvent.isRecurring",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommunityEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommunityEvent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledAt",
+            "rid": "ri.CommunityEvent.scheduledAt",
             "status": {
               "type": "active"
             },
@@ -1068,7 +1231,7 @@
     "CommunityMember": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1077,11 +1240,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "memberRegion",
+          "apiName": "region",
           "cardinality": "ONE",
-          "displayName": "memberRegion",
+          "displayName": "region",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommunityRegion.region-contains-member.CommunityMember",
+          "linkTypeRid": "ri.CommunityRegion.region-has-members.CommunityMember",
           "objectTypeApiName": "CommunityRegion",
           "status": "ACTIVE"
         }
@@ -1090,7 +1253,7 @@
         "aliases": [],
         "apiName": "CommunityMember",
         "datasources": [],
-        "description": "An individual participant registered within a community region.",
+        "description": "An individual participant registered within an Itonami community region.",
         "displayName": "Community Member",
         "icon": {
           "color": "#2D72D2",
@@ -1100,6 +1263,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommunityMember.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1118,18 +1293,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CommunityMember.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engagementScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EngagementScore",
-            "rid": "ri.CommunityMember.engagementScore",
             "status": {
               "type": "active"
             },
@@ -1184,12 +1347,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "joinDate": {
+          "joinedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "JoinDate",
-            "rid": "ri.CommunityMember.joinDate",
+            "displayName": "JoinedAt",
+            "rid": "ri.CommunityMember.joinedAt",
             "status": {
               "type": "active"
             },
@@ -1202,6 +1365,30 @@
             },
             "displayName": "MemberHandle",
             "rid": "ri.CommunityMember.memberHandle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommunityMember.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommunityMember.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1231,6 +1418,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.CommunityMember.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CommunityMember",
@@ -1242,7 +1441,7 @@
     "CommunityRegion": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1251,19 +1450,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "performerSystems",
+          "apiName": "members",
           "cardinality": "MANY",
-          "displayName": "performerSystems",
-          "linkTypeRid": "ri.CommunityRegion.region-hosts-performer-system.PerformerSystem",
+          "displayName": "members",
+          "linkTypeRid": "ri.CommunityRegion.region-has-members.CommunityMember",
+          "objectTypeApiName": "CommunityMember",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "events",
+          "cardinality": "MANY",
+          "displayName": "events",
+          "linkTypeRid": "ri.CommunityRegion.region-hosts-events.CommunityEvent",
+          "objectTypeApiName": "CommunityEvent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "performerSystem",
+          "cardinality": "ONE",
+          "displayName": "performerSystem",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PerformerSystem.performer-system-deployed-to-region.CommunityRegion",
           "objectTypeApiName": "PerformerSystem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "members",
-          "cardinality": "MANY",
-          "displayName": "members",
-          "linkTypeRid": "ri.CommunityRegion.region-contains-member.CommunityMember",
-          "objectTypeApiName": "CommunityMember",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-community-ops-to-repository-anchor.CommunityRegion",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-community-ops-to-canonical-parent.CommunityRegion",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1271,7 +1497,7 @@
         "aliases": [],
         "apiName": "CommunityRegion",
         "datasources": [],
-        "description": "A geographic or thematic region hosting one or more community deployments.",
+        "description": "A geographic or logical region hosting one or more Itonami communities.",
         "displayName": "Community Region",
         "icon": {
           "color": "#2D72D2",
@@ -1281,12 +1507,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommunityRegion.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.CommunityRegion.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.CommunityRegion.displayName",
             "status": {
               "type": "active"
             },
@@ -1353,6 +1603,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommunityRegion.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provisionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProvisionedAt",
+            "rid": "ri.CommunityRegion.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "regionCode": {
             "dataType": {
               "type": "string"
@@ -1365,12 +1639,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionName",
-            "rid": "ri.CommunityRegion.regionName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommunityRegion.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1411,7 +1685,7 @@
     "DeployState": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1420,11 +1694,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackedSystem",
-          "cardinality": "ONE",
-          "displayName": "trackedSystem",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PerformerSystem.performer-system-has-deploy-state.DeployState",
+          "apiName": "performerSystems",
+          "cardinality": "MANY",
+          "displayName": "performerSystems",
+          "linkTypeRid": "ri.DeployState.deploy-state-tracks-system.PerformerSystem",
           "objectTypeApiName": "PerformerSystem",
           "status": "ACTIVE"
         }
@@ -1433,7 +1706,7 @@
         "aliases": [],
         "apiName": "DeployState",
         "datasources": [],
-        "description": "Tracks the current deployment state of a performer system within a region.",
+        "description": "Tracks the current deployment state of a PerformerSystem within a region.",
         "displayName": "Deploy State",
         "icon": {
           "color": "#2D72D2",
@@ -1443,6 +1716,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeployState.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1503,18 +1788,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRollbackEligible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsRollbackEligible",
-            "rid": "ri.DeployState.isRollbackEligible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastTransitionAt": {
             "dataType": {
               "type": "timestamp"
@@ -1527,24 +1800,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RetryCount",
-            "rid": "ri.DeployState.retryCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeployState.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StateCode",
-            "rid": "ri.DeployState.stateCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeployState.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rollbackEligible": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RollbackEligible",
+            "rid": "ri.DeployState.rollbackEligible",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "state": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "State",
+            "rid": "ri.DeployState.state",
             "status": {
               "type": "active"
             },
@@ -1585,7 +1882,7 @@
     "PerformerSystem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1594,20 +1891,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostingRegion",
-          "cardinality": "ONE",
-          "displayName": "hostingRegion",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommunityRegion.region-hosts-performer-system.PerformerSystem",
-          "objectTypeApiName": "CommunityRegion",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "events",
+          "apiName": "regions",
           "cardinality": "MANY",
-          "displayName": "events",
-          "linkTypeRid": "ri.PerformerSystem.performer-system-hosts-event.CommunityEvent",
-          "objectTypeApiName": "CommunityEvent",
+          "displayName": "regions",
+          "linkTypeRid": "ri.PerformerSystem.performer-system-deployed-to-region.CommunityRegion",
+          "objectTypeApiName": "CommunityRegion",
           "status": "ACTIVE"
         },
         {
@@ -1619,10 +1907,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "deployStates",
-          "cardinality": "MANY",
-          "displayName": "deployStates",
-          "linkTypeRid": "ri.PerformerSystem.performer-system-has-deploy-state.DeployState",
+          "apiName": "deployState",
+          "cardinality": "ONE",
+          "displayName": "deployState",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DeployState.deploy-state-tracks-system.PerformerSystem",
           "objectTypeApiName": "DeployState",
           "status": "ACTIVE"
         }
@@ -1631,7 +1920,7 @@
         "aliases": [],
         "apiName": "PerformerSystem",
         "datasources": [],
-        "description": "A deployed performer system instance associated with a community region.",
+        "description": "A WASM-based performer system deployed to serve a community region.",
         "displayName": "Performer System",
         "icon": {
           "color": "#2D72D2",
@@ -1641,6 +1930,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PerformerSystem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1653,12 +1954,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deploymentHash": {
+          "deployedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DeploymentHash",
-            "rid": "ri.PerformerSystem.deploymentHash",
+            "displayName": "DeployedAt",
+            "rid": "ri.PerformerSystem.deployedAt",
             "status": {
               "type": "active"
             },
@@ -1713,24 +2014,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeployed": {
+          "isHealthy": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDeployed",
-            "rid": "ri.PerformerSystem.isDeployed",
+            "displayName": "IsHealthy",
+            "rid": "ri.PerformerSystem.isHealthy",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDeployedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastDeployedAt",
-            "rid": "ri.PerformerSystem.lastDeployedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PerformerSystem.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PerformerSystem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1772,6 +2085,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "version": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Version",
+            "rid": "ri.PerformerSystem.version",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PerformerSystem",
@@ -1783,7 +2108,7 @@
     "WasmArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1792,9 +2117,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "usedBySystem",
+          "apiName": "performerSystem",
           "cardinality": "ONE",
-          "displayName": "usedBySystem",
+          "displayName": "performerSystem",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.PerformerSystem.performer-system-uses-artifact.WasmArtifact",
           "objectTypeApiName": "PerformerSystem",
@@ -1805,7 +2130,7 @@
         "aliases": [],
         "apiName": "WasmArtifact",
         "datasources": [],
-        "description": "A compiled WebAssembly artifact used in performer system deployments.",
+        "description": "A compiled WebAssembly artifact used by a PerformerSystem.",
         "displayName": "WASM Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1815,36 +2140,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactPath": {
+          "artifactDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactPath",
-            "rid": "ri.WasmArtifact.artifactPath",
+            "displayName": "ArtifactDigest",
+            "rid": "ri.WasmArtifact.artifactDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BuildVersion",
-            "rid": "ri.WasmArtifact.buildVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "compiledAt": {
+          "buildTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CompiledAt",
-            "rid": "ri.WasmArtifact.compiledAt",
+            "displayName": "BuildTimestamp",
+            "rid": "ri.WasmArtifact.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1911,6 +2236,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sizeBytes": {
             "dataType": {
               "type": "integer"
@@ -1953,54 +2302,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiCommunityOpsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiCommunityOpsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-community-ops-to-repository-anchor.CommunityRegion",
+          "objectTypeApiName": "CommunityRegion",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiCommunityOpsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiCommunityOpsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-community-ops-to-canonical-parent.CommunityRegion",
+          "objectTypeApiName": "CommunityRegion",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCommunities",
-    "description": "Ontology for managing regional community deployments, performer systems, and event artifacts across the Itonami platform.",
-    "displayName": "Itonami Community Operations Ontology",
+    "description": "Ontology for managing Itonami community regions, members, events, WASM performer systems, and their deployment lifecycle.",
+    "displayName": "Itonami Community Operations",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-communities-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
